@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Eclipse Terminal</title></head>
+<body style="background:#0b1120;color:#e2e8f0;font-family:monospace;padding:40px;">
+<h3>ECLIPSE FINAL TERMINAL</h3>
+<p>Enter 6-digit DTMF PIN from Stage 5:</p>
+<input id="pin" placeholder="6-digit PIN" /> <button onclick="_u()">DECRYPT</button>
+<pre id="out" style="color:#34d399;margin-top:20px;"></pre>
+<script>
+const _0xE = "WkRGRkIIHR9UWUNfQR5VWlQdUGpCAAVkWHdbRV58S1lrVAc=";
+function _u(){
+  const k = document.getElementById("pin").value.trim();
+  if(k.length !== 6){ document.getElementById("out").innerText="INVALID PIN"; return; }
+  const b = atob(_0xE); let r = "";
+  for(let i=0;i<b.length;i++) r += String.fromCharCode(b.charCodeAt(i) ^ k.charCodeAt(i % k.length));
+  if(!r.startsWith("https://")){ document.getElementById("out").innerText="WRONG PIN"; return; }
+  document.getElementById("out").innerText = "FINAL FORM: " + r + "\nMASTER KEY FORMAT: <PIN>_<K1><K2>_<K3>_<K4>";
+}
+</script></body></html>

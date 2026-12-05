@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /terminal_9f8a.html
